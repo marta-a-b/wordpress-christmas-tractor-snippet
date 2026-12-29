@@ -1,0 +1,91 @@
+#oliv8-natal {
+    position: fixed !important;
+    inset: 0 !important;
+    overflow: hidden !important;
+    pointer-events: none !important;
+    z-index: 99999;
+}
+
+#oliv8-trator {
+    position: absolute;
+    bottom: 0 !important;
+    left: 100%;
+    width: 340px;
+    visibility: hidden;
+    pointer-events: none !important;
+    will-change: transform;
+}
+
+#oliv8-trator svg {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden;
+}
+
+/* DESLOCACAO */
+
+#oliv8-trator.oliv8-active {
+    visibility: visible;
+    animation: oliv8-drive var(--oliv8-duration, 14s) linear forwards;
+}
+
+@keyframes oliv8-drive {
+    from {
+        transform: translate3d(0, 0, 0);
+    }
+    to {
+        transform: translate3d(
+            calc(-100vw - 100%), 0, 0
+        );
+    }
+}
+
+/* ESTRELAS DOURADAS */
+
+.oliv8-star {
+    position: absolute;
+    color: #C6A052;
+    line-height: 1;
+    pointer-events: none;
+    animation: oliv8-sparkle 1.5s ease-out forwards;
+}
+
+@keyframes oliv8-sparkle {
+    0% {
+        opacity: .9;
+        transform: scale(.7);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(30px, -15px) scale(0);
+    }
+}
+
+/* TABLET */
+
+@media (min-width: 768px) and (max-width: 1024px) {
+    #oliv8-trator {
+        width: 290px;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 767px) {
+    #oliv8-trator {
+        width: 210px;
+        bottom: 0 !important;
+    }
+}
+
+/* ACESSIBILIDADE */
+
+@media (prefers-reduced-motion: reduce) {
+    #oliv8-natal {
+        display: none !important;
+    }
+}
